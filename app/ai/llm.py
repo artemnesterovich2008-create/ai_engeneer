@@ -1,13 +1,14 @@
 from functools import cache
-from langchain_google_genai import ChatGoogleGenerativeAI
-
+from langchain.chat_models import init_chat_model
+from langchain_core.language_models import BaseChatModel
 from app.config import settings
 
 @cache
-def get_llm():
-    return ChatGoogleGenerativeAI(
-        model=settings.chat_model, 
-        api_key=settings.gemini_api_key,
+def get_llm() -> BaseChatModel:
+    return init_chat_model(
+        model=settings.chat_model,
+        model_provider = settings.chat_model_provider,
+        api_key=settings.api_key,
         timeout=30,
         max_retries=0,
     )

@@ -9,7 +9,7 @@ class EmbeddingTaskType(StrEnum):
 
 
 def embed(texts: list[str], task_type: EmbeddingTaskType) -> list[list[float]]:
-    with genai.Client(api_key = settings.gemini_api_key) as client:
+    with genai.Client(api_key = settings.api_key) as client:
         response = client.models.embed_content(
             model = settings.embedding_model,
             contents = texts,
